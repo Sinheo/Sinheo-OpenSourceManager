@@ -62,7 +62,7 @@
 
 需要 Rust 工具链（Windows 上构建 Windows 版）和 Python 3。
 
-> 本仓库保持纯文本：二进制图标以 base64 形式存在 `scripts/icons.b64.json`（`assets/icon.svg` / `src/icon.svg` 内嵌 PNG），克隆后先运行一次提取脚本生成图标文件（已 gitignore，不用提交）。
+> 本仓库保持纯文本：二进制图标以 base64 形式存在 `scripts/icons.b64.part*`（`assets/icon.svg` / `src/icon.svg` 内嵌 PNG），克隆后先运行一次提取脚本生成图标文件（已 gitignore，不用提交）。
 
 ```powershell
 python scripts/extract-icons.py
