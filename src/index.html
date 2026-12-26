@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>开源项目收纳管理器</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img class="brand-logo" src="icon.svg" alt=""><div><h1 data-i18n="appTitle">开源项目收纳管理器</h1><p data-i18n="brandSub">贴 GitHub 链接，自动收成卡片</p></div></div>
+  <input id="search" type="search" data-i18n-ph="searchPh" placeholder="搜索名称、用途、作者、标签…">
+  <button id="btn-refresh" class="ghost" data-i18n="checkUpdates">↻ 检查新版本</button>
+  <select id="lang-select" title="语言 / Language"><option value="zh">中文</option><option value="en">English</option></select>
+  <button id="btn-settings" class="ghost" data-i18n="settings">设置</button>
+</header>
+<div id="progress" class="progress hidden"><div id="progress-bar"></div><span id="progress-text"></span><button id="btn-cancel-download" class="cancel-dl" data-i18n="cancelDownload">取消下载</button></div>
+<main>
+  <aside>
+    <h2 data-i18n="categories">分类</h2>
+    <div id="cat-list"></div>
+    <button id="btn-add-cat" class="ghost small" data-i18n="newCategory">＋ 新建分类</button>
+    <label class="check"><input type="checkbox" id="fav-only"> <span data-i18n="favOnly">只看收藏 ♥</span></label>
+    <div class="side-actions">
+      <button id="btn-export" class="ghost small" data-i18n="exportBackup">导出备份</button>
+      <button id="btn-import" class="ghost small" data-i18n="importBackup">导入备份</button>
+    </div>
+    <p class="hint" data-i18n="sideHint">数据保存在这台电脑上。解析走 GitHub 官方接口，不需要 AI。</p>
+  </aside>
+  <section>
+    <div class="hero">
+      <h2 data-i18n="heroTitle">看到好项目，先收进来</h2>
+      <p data-i18n="heroSub">粘贴 GitHub 链接，自动填好名称、作者和版本，以后想参考改造时翻出来就能用。</p>
+      <div class="collect-bar">
+        <span class="collect-icon">🔗</span>
+        <input id="collect-url" type="text" data-i18n-ph="collectPh" placeholder="github.com/作者/项目" autocomplete="off" spellcheck="false">
+        <button id="btn-collect" class="collect-btn" data-i18n="collect">＋ 收纳</button>
+      </div>
+      <div class="collect-sub">
+        <span id="summary" class="summary"></span>
+        <button id="btn-manual" class="linklike" data-i18n="manualLink">不是 GitHub 项目？手动建卡</button>
+        <span id="collect-msg" class="collect-msg"></span>
+      </div>
+    </div>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty hidden">
+      <img class="empty-icon-img" src="icon.svg" alt="">
+      <h2 data-i18n="emptyTitle">收纳柜还是空的</h2>
+      <p data-i18n="emptyText">把 GitHub 链接粘贴到上面的输入框，点「收纳」就行，名称、作者、用途和版本会自动填好。</p>
+    </div>
+  </section>
+</main>
+<div id="modal-root"></div>
+<div id="toast" class="toast hidden"></div>
+<script src="shim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
