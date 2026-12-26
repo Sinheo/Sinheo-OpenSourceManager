@@ -1,0 +1,45 @@
+[package]
+name = "open-source-manager"
+version = "2.1.0"
+description = "开源项目收纳管理器：把 GitHub 开源项目收成可分类的卡片。Rust + WebView2 瘦身版，解析走 GitHub 官方接口，不需要 AI。"
+authors = ["Sinheo"]
+homepage = "https://github.com/Sinheo/Sinheo-OpenSourceManager"
+repository = "https://github.com/Sinheo/Sinheo-OpenSourceManager"
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "open_source_manager_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+rfd = "0.18"
+open = "5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream", "json"] }
+futures-util = "0.3"
+keyring = { version = "3", features = ["windows-native"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Security_Cryptography", "Win32_Foundation"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[package.metadata.tauri-winres]
+CompanyName = "Sinheo"
+FileDescription = "开源项目收纳管理器"
+ProductName = "开源项目收纳管理器"
+OriginalFilename = "OpenSourceManager.exe"
+InternalName = "OpenSourceManager"
+LegalCopyright = "© 2026 Sinheo"
+Comments = "贴 GitHub 链接，自动收成卡片"
