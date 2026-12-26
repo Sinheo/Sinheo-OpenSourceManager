@@ -1,0 +1,61 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": {
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ipc: http://ipc.localhost"
+    },
+    "windows": [
+      {
+        "height": 860,
+        "label": "main",
+        "minHeight": 640,
+        "minWidth": 1180,
+        "resizable": true,
+        "title": "开源项目收纳管理器",
+        "width": 1360
+      }
+    ],
+    "withGlobalTauri": true
+  },
+  "build": {
+    "frontendDist": "../src"
+  },
+  "bundle": {
+    "active": true,
+    "category": "Productivity",
+    "copyright": "© 2026 Sinheo",
+    "homepage": "https://github.com/Sinheo/Sinheo-OpenSourceManager",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/icon.ico"
+    ],
+    "license": "MIT",
+    "licenseFile": "../LICENSE",
+    "longDescription": "贴 GitHub 链接，自动解析名称、作者、用途、星标、许可证和最近的版本，收成可分类的卡片；可选版本下载、添加视频教程，并记录部署经验与参考改造想法。解析走 GitHub 官方接口，不需要 AI，数据保存在本机。",
+    "publisher": "Sinheo",
+    "shortDescription": "把 GitHub 开源项目收成可分类的卡片",
+    "targets": [
+      "nsis"
+    ],
+    "windows": {
+      "nsis": {
+        "displayLanguageSelector": true,
+        "installerIcon": "icons/icon.ico",
+        "languages": [
+          "SimpChinese",
+          "English"
+        ],
+        "uninstallerIcon": "icons/icon.ico"
+      },
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      }
+    }
+  },
+  "identifier": "com.opensourcemanager.app",
+  "productName": "开源项目收纳管理器",
+  "version": "2.1.0"
+}
