@@ -12,7 +12,7 @@ dist/
 *.msi
 *.zip
 
-# Binary icons are stored base64-encoded (scripts/icons.b64.json) so the
+# Binary icons are stored base64-encoded (scripts/icons.b64.part*) so the
 # repo stays plain text; regenerate with: python scripts/extract-icons.py
 assets/icon.png
 src/icon.png
