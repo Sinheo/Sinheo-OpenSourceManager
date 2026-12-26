@@ -30,3 +30,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+# Cargo.lock is stored split as Cargo.lock.part* (text-only push limit);
+# CI reassembles it before building.
+src-tauri/Cargo.lock
