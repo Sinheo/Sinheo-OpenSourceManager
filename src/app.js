@@ -18,7 +18,7 @@ const I18N = {
     manualLink:'不是 GitHub 项目？手动建卡',
     emptyTitle:'收纳柜还是空的',
     emptyText:'把 GitHub 链接粘贴到上面的输入框，点「收纳」就行，名称、作者、用途和版本会自动填好。',
-    allProjects:'全部项目', catHint:'右键改名/换色/删除',
+    allProjects:'全部项目', catHint:'右键菜单：重命名/移动/换色/删除',
     collectedCount:'已收纳 {n} 个项目', showingCount:'，当前显示 {n} 个', newCountSuffix:'，其中 {n} 个有新版本',
     manualCollected:'手动收纳', noPurpose:'（暂无用途说明）', tutorialsCount:'{n} 个教程',
     newVersion:'有新版本 {tag}', favorite:'收藏',
@@ -54,6 +54,7 @@ const I18N = {
     tutAdded:'教程已添加', refreshed:'已刷新到最新信息',
     prerelease:'预发布', sourceZip:'源码包（zip）', download:'下载', delete:'删除',
     editCat:'编辑分类', name:'名称', color:'颜色', deleteCat:'删除分类', save:'保存',
+    renameCat:'重命名', moveUp:'向上移动', moveDown:'向下移动', changeColor:'更改颜色',
     confirmDeleteCat:'删除分类「{name}」？里面的卡片会移到第一个分类，不会被删掉。',
     settingsTitle:'设置', language:'语言 / Language', downloadFolder:'默认下载保存文件夹',
     folderPh:'还没选，下载时会让你选', pickFolder:'选择文件夹',
@@ -83,7 +84,7 @@ const I18N = {
     manualLink:'Not a GitHub project? Add manually',
     emptyTitle:'Your cabinet is empty',
     emptyText:'Paste a GitHub link into the box above and click Collect — name, author, purpose and versions fill in automatically.',
-    allProjects:'All projects', catHint:'Right-click to rename / recolor / delete',
+    allProjects:'All projects', catHint:'Right-click menu: rename / move / recolor / delete',
     collectedCount:'{n} projects collected', showingCount:', showing {n}', newCountSuffix:', {n} with new versions',
     manualCollected:'Added manually', noPurpose:'(No description yet)', tutorialsCount:'{n} tutorials',
     newVersion:'New version {tag}', favorite:'Favorite',
@@ -119,6 +120,7 @@ const I18N = {
     tutAdded:'Tutorial added', refreshed:'Refreshed to the latest info',
     prerelease:'Pre-release', sourceZip:'Source zip', download:'Download', delete:'Delete',
     editCat:'Edit category', name:'Name', color:'Color', deleteCat:'Delete category', save:'Save',
+    renameCat:'Rename', moveUp:'Move up', moveDown:'Move down', changeColor:'Change color',
     confirmDeleteCat:'Delete category "{name}"? Its cards move to the first category and are not deleted.',
     settingsTitle:'Settings', language:'语言 / Language', downloadFolder:'Default download folder',
     folderPh:'Not chosen yet; you will pick one when downloading', pickFolder:'Choose folder',
@@ -336,7 +338,7 @@ function render() {
          <span class="dot" style="background:${esc(c.color)}"></span>${esc(catLabel(c))}<span class="count">${count(c.id)}</span></button>`).join('');
   catList.querySelectorAll('[data-cat]').forEach(el => {
     el.onclick = () => { filter.cat = el.dataset.cat; render(); };
-    el.oncontextmenu = (e) => { e.preventDefault(); if (el.dataset.cat !== 'all') editCategory(el.dataset.cat); };
+    el.oncontextmenu = (e) => { e.preventDefault(); if (el.dataset.cat !== 'all') showCategoryMenu(e.clientX, e.clientY, el.dataset.cat); };
   });
 
   const list = visibleProjects();
@@ -830,7 +832,78 @@ function openDetail(id, initialTab) {
   };
 }
 
-function editCategory(id) {
+// ---- 2.1.1: 分类右键菜单（重命名/向上移动/向下移动/更改颜色/删除分类）----
+// 分类顺序就是 db.categories 数组顺序，移动后 save() 落盘，重启保持。
+function closeCategoryMenu() {
+  const old = document.querySelector('.ctx-menu');
+  if (old) old.remove();
+  document.removeEventListener('mousedown', onMenuOutside, true);
+  document.removeEventListener('keydown', onMenuKey, true);
+  window.removeEventListener('resize', closeCategoryMenu);
+  window.removeEventListener('scroll', closeCategoryMenu, true);
+}
+function onMenuOutside(e) {
+  if (!e.target.closest('.ctx-menu')) closeCategoryMenu();
+}
+function onMenuKey(e) {
+  if (e.key === 'Escape') closeCategoryMenu();
+}
+function showCategoryMenu(x, y, id) {
+  closeCategoryMenu();
+  const c = db.categories.find(v => v.id === id);
+  if (!c) return;
+  const menu = document.createElement('div');
+  menu.className = 'ctx-menu';
+  menu.innerHTML = `
+    <button data-act="rename">${t('renameCat')}</button>
+    <button data-act="up">${t('moveUp')}</button>
+    <button data-act="down">${t('moveDown')}</button>
+    <button data-act="color">${t('changeColor')}</button>
+    <div class="ctx-sep"></div>
+    <button data-act="delete" class="danger">${t('deleteCat')}</button>`;
+  document.body.appendChild(menu);
+  // 贴着鼠标位置弹出，超出窗口边缘时往回收
+  const r = menu.getBoundingClientRect();
+  menu.style.left = Math.max(4, Math.min(x, window.innerWidth - r.width - 4)) + 'px';
+  menu.style.top = Math.max(4, Math.min(y, window.innerHeight - r.height - 4)) + 'px';
+  menu.querySelectorAll('button').forEach(btn => {
+    btn.onclick = async () => {
+      const act = btn.dataset.act;
+      closeCategoryMenu();
+      if (act === 'rename') editCategory(id, 'name');
+      else if (act === 'color') editCategory(id, 'color');
+      else if (act === 'up') await moveCategory(id, -1);
+      else if (act === 'down') await moveCategory(id, 1);
+      else if (act === 'delete') await deleteCategory(id);
+    };
+  });
+  document.addEventListener('mousedown', onMenuOutside, true);
+  document.addEventListener('keydown', onMenuKey, true);
+  window.addEventListener('resize', closeCategoryMenu);
+  window.addEventListener('scroll', closeCategoryMenu, true);
+}
+// 循环移动：最上面的向上移跑到最下面，最下面的向下移跑到最上面
+async function moveCategory(id, dir) {
+  const arr = db.categories;
+  const i = arr.findIndex(x => x.id === id);
+  if (i < 0 || arr.length < 2) return;
+  const j = (i + dir + arr.length) % arr.length;
+  const [item] = arr.splice(i, 1);
+  arr.splice(j, 0, item);
+  await save(); render();
+}
+async function deleteCategory(id) {
+  const c = db.categories.find(x => x.id === id);
+  if (!c) return;
+  if (!confirm(t('confirmDeleteCat', { name: catLabel(c) }))) return;
+  const fallback = db.categories.find(x => x.id !== id);
+  db.projects.forEach(p => { if (p.categoryId === id) p.categoryId = fallback ? fallback.id : ''; });
+  db.categories = db.categories.filter(x => x.id !== id);
+  if (filter.cat === id) filter.cat = 'all';
+  await save(); closeModal(); render();
+}
+
+function editCategory(id, focus) {
   const c = db.categories.find(x => x.id === id);
   if (!c) return;
   const m = openModal(`
@@ -839,20 +912,16 @@ function editCategory(id) {
     <div class="field"><label>${t('color')}</label><input id="c-color" type="color" value="${esc(c.color)}"></div>
     <div class="actions"><button id="c-del" class="danger">${t('deleteCat')}</button>
       <button id="c-cancel">${t('cancel')}</button><button id="c-save" class="primary">${t('save')}</button></div>`);
+  const focusEl = m.querySelector(focus === 'color' ? '#c-color' : '#c-name');
+  focusEl.focus();
+  if (focus !== 'color') focusEl.select();
   m.querySelector('#c-cancel').onclick = closeModal;
   m.querySelector('#c-save').onclick = async () => {
     c.name = m.querySelector('#c-name').value.trim() || c.name;
     c.color = m.querySelector('#c-color').value;
     await save(); closeModal(); render();
   };
-  m.querySelector('#c-del').onclick = async () => {
-    if (!confirm(t('confirmDeleteCat', { name: catLabel(c) }))) return;
-    const fallback = db.categories.find(x => x.id !== id);
-    db.projects.forEach(p => { if (p.categoryId === id) p.categoryId = fallback ? fallback.id : ''; });
-    db.categories = db.categories.filter(x => x.id !== id);
-    if (filter.cat === id) filter.cat = 'all';
-    await save(); closeModal(); render();
-  };
+  m.querySelector('#c-del').onclick = () => deleteCategory(id);
 }
 
 async function openSettings() {

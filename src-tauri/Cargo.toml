@@ -1,6 +1,6 @@
 [package]
 name = "open-source-manager"
-version = "2.1.0"
+version = "2.1.1"
 description = "开源项目收纳管理器：把 GitHub 开源项目收成可分类的卡片。Rust + WebView2 瘦身版，解析走 GitHub 官方接口，不需要 AI。"
 authors = ["Sinheo"]
 homepage = "https://github.com/Sinheo/Sinheo-OpenSourceManager"

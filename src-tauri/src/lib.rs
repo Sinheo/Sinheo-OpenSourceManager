@@ -1,4 +1,4 @@
-// 开源项目收纳管理器 — Rust/Tauri edition (2.1.0), by Sinheo.
+// 开源项目收纳管理器 — Rust/Tauri edition (2.1.1), by Sinheo.
 // Interface is rendered by Windows' built-in WebView2 component (no
 // bundled browser engine, no Chrome, no console window). All real work
 // — GitHub API parsing, downloads, data files, token storage — is Rust.
@@ -61,7 +61,7 @@ fn mt(lang: &str) -> Mt {
             zoom_out: "Zoom Out", zoom_reset: "Actual Size", fullscreen: "Full Screen",
             window: "Window", minimize: "Minimize", close: "Close", language: "Language",
             help: "Help", about: "About",
-            about_text: "Open Source Manager 2.1.0\nCollect GitHub open-source projects as categorized cards. Parsing uses the official GitHub API — no AI needed.\n\nAuthor: Sinheo\nGitHub: https://github.com/Sinheo/Sinheo-OpenSourceManager\n© 2026 Sinheo · MIT License",
+            about_text: "Open Source Manager 2.1.1\nCollect GitHub open-source projects as categorized cards. Parsing uses the official GitHub API — no AI needed.\n\nAuthor: Sinheo\nGitHub: https://github.com/Sinheo/Sinheo-OpenSourceManager\n© 2026 Sinheo · MIT License",
             author_home: "Project on GitHub",
             export_title: "Export backup", import_title: "Import backup",
             backup_name: "open-source-manager-backup.json", backup_filter: "JSON backup",
@@ -83,7 +83,7 @@ fn mt(lang: &str) -> Mt {
             zoom_out: "缩小", zoom_reset: "实际大小", fullscreen: "全屏",
             window: "窗口", minimize: "最小化", close: "关闭", language: "语言",
             help: "帮助", about: "关于",
-            about_text: "开源项目收纳管理器 2.1.0\n把 GitHub 开源项目收成可分类的卡片。解析走 GitHub 官方接口，不需要 AI。\n\n作者：Sinheo（楚星河）\nGitHub：https://github.com/Sinheo/Sinheo-OpenSourceManager\n© 2026 Sinheo · MIT 许可证",
+            about_text: "开源项目收纳管理器 2.1.1\n把 GitHub 开源项目收成可分类的卡片。解析走 GitHub 官方接口，不需要 AI。\n\n作者：Sinheo（楚星河）\nGitHub：https://github.com/Sinheo/Sinheo-OpenSourceManager\n© 2026 Sinheo · MIT 许可证",
             author_home: "项目 GitHub 仓库",
             export_title: "导出备份", import_title: "导入备份",
             backup_name: "开源项目收纳备份.json", backup_filter: "JSON 备份",

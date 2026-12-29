@@ -181,3 +181,11 @@ img.detail-avatar{width:48px;height:48px;border-radius:12px;flex:0 0 48px;backgr
 .attr-tabs button{padding:7px 16px}
 #attr-text{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.65;font-family:inherit;resize:vertical;background:#fff;color:var(--text)}
 .attr-card .actions{margin-top:14px}
+
+/* ---- 2.1.1: 分类右键菜单 ---- */
+.ctx-menu{position:fixed;z-index:60;min-width:168px;background:#fffdf8;border:1px solid var(--line);border-radius:11px;box-shadow:0 10px 30px rgba(60,40,10,.22);padding:5px;display:flex;flex-direction:column}
+.ctx-menu button{border:none;background:none;text-align:left;padding:8px 12px;border-radius:7px;font-size:14px;color:var(--text)}
+.ctx-menu button:hover{background:#f3ead9}
+.ctx-menu button.danger{color:var(--danger)}
+.ctx-menu button.danger:hover{background:#fdf0e6}
+.ctx-sep{height:1px;background:var(--line);margin:5px 8px}
